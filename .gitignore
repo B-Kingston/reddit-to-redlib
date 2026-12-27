@@ -1,0 +1,4 @@
+_metadata/
+.DS_Store
+test-artifacts/
+node_modules/

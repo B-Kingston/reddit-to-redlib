@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit to Redlib",
+  "version": "1.0.0",
+  "description": "Sends reddit.com pages to the Redlib instance at redlib.catsarch.com.",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": [
+    "*://reddit.com/*",
+    "*://*.reddit.com/*",
+    "*://redlib.catsarch.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "reddit_to_redlib",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
