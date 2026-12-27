@@ -16,7 +16,7 @@ A Chrome / Helium extension that redirects `reddit.com` pages to a Redlib instan
 
 ## Install (unpacked)
 
-Download the zip from the [latest release](https://github.com/B-Kingston/reddit-to-redlib/releases/latest) and unzip it, or clone this repository.
+Download the zip from the [latest release](https://github.com/B-Kingston/reddit-to-redlib/releases/latest) and unzip it to get a `reddit-to-redlib` folder, or clone this repository.
 
 1. Open Helium (or Chrome) and go to `chrome://extensions`.
 2. Turn on **Developer mode**.
