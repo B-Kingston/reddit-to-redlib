@@ -1,21 +1,36 @@
 {
   "manifest_version": 3,
   "name": "Reddit to Redlib",
-  "version": "1.0.0",
-  "description": "Sends reddit.com pages to the Redlib instance at redlib.catsarch.com.",
-  "permissions": ["declarativeNetRequest"],
+  "version": "2.0.0",
+  "description": "Redirect reddit.com pages to your choice of Redlib instance, picked from the toolbar popup.",
+  "permissions": ["declarativeNetRequest", "storage"],
   "host_permissions": [
     "*://reddit.com/*",
     "*://*.reddit.com/*",
-    "*://redlib.catsarch.com/*"
+    "*://redlib.catsarch.com/*",
+    "*://redlib.cow.rip/*",
+    "*://redlib.nadeko.net/*",
+    "*://redlib.privadency.com/*",
+    "*://redlib.hbubli.cc/*",
+    "*://redlib.utilibre.org/*"
   ],
-  "declarative_net_request": {
-    "rule_resources": [
-      {
-        "id": "reddit_to_redlib",
-        "enabled": true,
-        "path": "rules.json"
-      }
-    ]
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Reddit → Redlib",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   }
 }
