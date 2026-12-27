@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Reddit to Redlib",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Redirect reddit.com pages to your choice of Redlib instance, picked from the toolbar popup.",
   "permissions": ["declarativeNetRequest", "storage"],
   "host_permissions": [

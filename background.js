@@ -28,6 +28,8 @@ function buildRedirectRule(host) {
     condition: {
       // Matches reddit.com and every subdomain, e.g. www, old, new, np, m.
       requestDomains: ["reddit.com"],
+      // Reddit's own tools, which Redlib can't stand in for.
+      excludedRequestDomains: ["developers.reddit.com", "ads.reddit.com", "accounts.reddit.com"],
       resourceTypes: ["main_frame"],
     },
   };
@@ -43,16 +45,31 @@ async function applyRedirect(host) {
     removeRuleIds: [RULE_ID],
     addRules: [buildRedirectRule(host)],
   });
-  await chrome.action.setTitle({ title: `Reddit → Redlib · ${host}` });
+  await setTitle(host);
 }
 
-async function syncFromStorage() {
-  let host = await getSelectedHost();
-  const stored = await chrome.storage.local.get(STORAGE_KEY);
+function setTitle(host) {
+  return chrome.action.setTitle({ title: `Reddit → Redlib · ${host}` });
+}
+
+// Dynamic rules persist across browser restarts, so startup only rewrites the
+// rule if it is missing or stale. `force` covers updates that change its shape.
+async function syncFromStorage({ force = false } = {}) {
+  const [stored, rules] = await Promise.all([
+    chrome.storage.local.get(STORAGE_KEY),
+    chrome.declarativeNetRequest.getDynamicRules(),
+  ]);
+  const host = normalizeHost(stored[STORAGE_KEY]);
   if (stored[STORAGE_KEY] !== host) {
     await chrome.storage.local.set({ [STORAGE_KEY]: host });
   }
-  await applyRedirect(host);
+  const current = rules.find((rule) => rule.id === RULE_ID);
+  if (force || current?.action.redirect?.transform?.host !== host) {
+    await applyRedirect(host);
+  } else {
+    // The action title does not persist, unlike the rule.
+    await setTitle(host);
+  }
   return host;
 }
 
@@ -67,7 +84,7 @@ async function selectInstance(value) {
 }
 
 chrome.runtime.onInstalled.addListener(() => {
-  syncFromStorage().catch((error) => console.error("Redlib install sync failed:", error));
+  syncFromStorage({ force: true }).catch((error) => console.error("Redlib install sync failed:", error));
 });
 
 chrome.runtime.onStartup.addListener(() => {

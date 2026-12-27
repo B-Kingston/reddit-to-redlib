@@ -3,70 +3,28 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Reddit → Redlib</title>
+    <title>Reddit to Redlib</title>
     <link rel="stylesheet" href="popup.css">
   </head>
   <body>
-    <main class="popup">
-      <header class="hero">
-        <div class="brand">
-          <img class="brand-icon" src="icons/icon-48.png" width="38" height="38" alt="">
-          <div class="brand-copy">
-            <h1>Reddit <span class="brand-arrow" aria-hidden="true">→</span> Redlib</h1>
-            <p id="hero-subtitle">Choose where reddit.com pages go.</p>
-          </div>
-        </div>
-        <span class="status-pill" id="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="status-label">Active</span>
-        </span>
-      </header>
+    <form id="instance-form">
+      <fieldset id="instance-list">
+        <legend>Send Reddit links to</legend>
+      </fieldset>
+    </form>
 
-      <section class="picker" aria-labelledby="picker-heading">
-        <div class="section-head">
-          <h2 id="picker-heading">Instance</h2>
-          <span class="section-note">Click to switch</span>
-        </div>
+    <p id="feedback" role="status" aria-live="polite"></p>
 
-        <form id="instance-form">
-          <fieldset id="instance-list" class="instance-list">
-            <legend class="sr-only">Choose a Redlib instance</legend>
-          </fieldset>
-        </form>
-      </section>
-
-      <footer class="footer">
-        <div class="feedback" id="feedback" role="status" aria-live="polite">Loading instances…</div>
-        <div class="links">
-          <a id="test-link" href="https://www.reddit.com/" target="_blank" rel="noopener noreferrer">
-            Test redirect <span aria-hidden="true">↗</span>
-          </a>
-          <a href="https://github.com/redlib-org/redlib-instances/blob/main/instances.md" target="_blank" rel="noopener noreferrer">
-            Instance list <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </footer>
-    </main>
+    <footer>
+      <a href="https://www.reddit.com/" target="_blank" rel="noopener noreferrer">Test redirect</a>
+      <a href="https://github.com/redlib-org/redlib-instances/blob/main/instances.md" target="_blank" rel="noopener noreferrer">Instance list</a>
+    </footer>
 
     <template id="instance-template">
       <label class="instance">
-        <input type="radio" name="instance" value="">
-        <span class="radio-ui" aria-hidden="true"></span>
-        <span class="instance-body">
-          <span class="instance-top">
-            <span class="host"></span>
-            <span class="country">
-              <span class="flag" aria-hidden="true"></span>
-              <span class="country-code"></span>
-            </span>
-          </span>
-          <span class="instance-bottom">
-            <span class="country-name"></span>
-            <span class="sep" aria-hidden="true">·</span>
-            <span class="version"></span>
-            <span class="badges"></span>
-          </span>
-        </span>
+        <input type="radio" name="instance">
+        <span class="host"></span>
+        <span class="meta"></span>
       </label>
     </template>
 

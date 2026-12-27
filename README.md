@@ -9,12 +9,14 @@ A Chrome / Helium extension that redirects `reddit.com` pages to a Redlib instan
 - **Toolbar picker:** left-click the extension icon to switch between the six public Redlib instances from the [upstream list](https://github.com/redlib-org/redlib-instances/blob/main/instances.md).
 - **Immediate switching:** choosing an instance replaces the active redirect rule right away; no reload needed.
 - **Persistent choice:** the selected instance is saved in the browser profile across restarts.
-- **Covers every Reddit subdomain:** `reddit.com`, `www.reddit.com`, `old.reddit.com`, `new.reddit.com`, `np.reddit.com`, `m.reddit.com`, and so on.
+- **Covers every Reddit subdomain:** `reddit.com`, `www.reddit.com`, `old.reddit.com`, `new.reddit.com`, `np.reddit.com`, `m.reddit.com`, and so on. The exceptions are `developers.reddit.com`, `ads.reddit.com` and `accounts.reddit.com`, which Redlib can't stand in for.
 - **Keeps the page:** path, query string, and fragment are preserved, so sort options and comment permalinks work.
 - **Minimal access:** only top-level Reddit navigations are rewritten, and host access is limited to Reddit and the six selectable instances.
 - **Light and dark themes** that follow the browser's appearance setting.
 
 ## Install (unpacked)
+
+Download the zip from the [latest release](https://github.com/B-Kingston/reddit-to-redlib/releases/latest) and unzip it, or clone this repository.
 
 1. Open Helium (or Chrome) and go to `chrome://extensions`.
 2. Turn on **Developer mode**.
@@ -26,7 +28,7 @@ To update an existing copy, click the reload icon on the extension's card in `ch
 ## Use
 
 1. Left-click the **Reddit → Redlib** button in the toolbar.
-2. Pick an instance from the list. The status line confirms the switch, and the header shows the active destination.
+2. Pick an instance from the list. The switch applies immediately.
 3. Open any Reddit link. For example, with `redlib.cow.rip` selected:
 
    ```text
@@ -67,7 +69,7 @@ Public instances come and go, and an instance may be rate-limited, slow, or prot
 ## How it works
 
 - `instances.js` holds the supported instances and the default host.
-- `background.js` is the MV3 service worker. It keeps one dynamic `declarativeNetRequest` rule in sync with the saved selection. The rule matches `main_frame` requests whose domain is `reddit.com` or a subdomain, then applies a redirect transform to `https://<selected-host>` with the original path and query intact.
+- `background.js` is the MV3 service worker. It keeps one dynamic `declarativeNetRequest` rule in sync with the saved selection. The rule matches `main_frame` requests whose domain is `reddit.com` or a subdomain (apart from the three exceptions above), then applies a redirect transform to `https://<selected-host>` with the original path and query intact.
 - `popup.html`, `popup.css`, and `popup.js` render the picker. Selecting a radio sends the host to the service worker, which validates it against the supported list, replaces the rule, and saves it in `chrome.storage.local`.
 
 ### Permissions

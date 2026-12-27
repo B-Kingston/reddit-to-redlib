@@ -154,7 +154,12 @@ const context = {
     },
     declarativeNetRequest: {
       rules: [],
+      writes: 0,
+      async getDynamicRules() {
+        return this.rules;
+      },
       async updateDynamicRules({ removeRuleIds, addRules }) {
+        this.writes += 1;
         this.rules = this.rules.filter((rule) => !removeRuleIds.includes(rule.id));
         this.rules.push(...addRules);
       },
@@ -183,6 +188,10 @@ assert.equal(rule.action.type, "redirect");
 assert.equal(rule.action.redirect.transform.scheme, "https");
 assert.equal(rule.action.redirect.transform.host, "redlib.cow.rip");
 assert.deepEqual([...rule.condition.requestDomains], ["reddit.com"]);
+assert.deepEqual(
+  [...rule.condition.excludedRequestDomains],
+  ["developers.reddit.com", "ads.reddit.com", "accounts.reddit.com"],
+);
 assert.deepEqual([...rule.condition.resourceTypes], ["main_frame"]);
 
 // Invalid stored values fall back to the default.
@@ -205,5 +214,15 @@ context.chrome.storage.local._data.selectedHost = "not-an-instance";
 await context.syncFromStorage();
 assert.equal(context.chrome.storage.local._data.selectedHost, REDLIB_DEFAULT_HOST);
 assert.equal(context.chrome.declarativeNetRequest.rules[0].action.redirect.transform.host, REDLIB_DEFAULT_HOST);
+
+// Startup leaves an up-to-date rule alone; install/update always rewrites it.
+const dnr = context.chrome.declarativeNetRequest;
+const writes = dnr.writes;
+context.chrome.action.title = null;
+await context.syncFromStorage();
+assert.equal(dnr.writes, writes);
+assert.ok(context.chrome.action.title.endsWith(REDLIB_DEFAULT_HOST));
+await context.syncFromStorage({ force: true });
+assert.equal(dnr.writes, writes + 1);
 
 console.log(`Static checks passed: ${REDLIB_INSTANCES.length} WWW instances match the upstream list.`);
